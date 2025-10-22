@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+* {
+    font-family: "Montserrat", sans-serif;
+}
+
+@layer components {
+  .image-wrapper {
+    @apply relative flex items-center justify-center;
+  }
+
+  .image-wrapper::before,
+  .image-wrapper::after {
+    content: '';
+    position: absolute;
+    height: 20rem; /* Default height for desktop */
+    width: 3rem;   /* Default width for desktop */
+    background: linear-gradient(65deg, deeppink, coral); 
+    animation-timing-function: cubic-bezier(.29,1,.26,1.12);
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+  }
+
+  .image-wrapper::before {
+    top: 0;
+    left: 0;
+    animation-name: animate1;
+  }
+
+  .image-wrapper::after {
+    bottom: 0;
+    right: 0;
+    animation-name: animate2;
+  }
+
+  @keyframes animate1 {
+    0%, 100% { transform: translateY(0%); }
+    50% { transform: translateY(100%); }
+  }
+
+  @keyframes animate2 {
+    0%, 100% { transform: translateY(0%); }
+    50% { transform: translateY(-100%); }
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 640px) {
+    .image-wrapper::before,
+    .image-wrapper::after {
+      height: 18rem; 
+      width: 2.5rem; 
+    }
+
+    @keyframes animate1 {
+      0%, 100% { transform: translateY(0%); }
+      50% { transform: translateY(50%); } 
+    }
+
+    @keyframes animate2 {
+      0%, 100% { transform: translateY(0%); }
+      50% { transform: translateY(-50%); } 
+    }
+  }
+}
